@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primavera Toldos | Orçamento de Toldo Sob Medida</title>
+  <meta name="description" content="Calcule seu toldo sob medida na hora. Primavera Toldos: fabricação própria de toldos, calhas, grades, portões e estruturas metálicas em Primavera-SP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== TOPO ===== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#" class="brand" aria-label="Primavera Toldos - início">
+        <svg class="brand__roof" viewBox="0 0 64 48" aria-hidden="true">
+          <path d="M2 46 L30 4 L62 22" fill="none" stroke="#FFD23F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M14 40 L30 16 L50 27" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name"><span class="brand__name--y">primavera</span><span class="brand__name--w">toldos</span></span>
+          <span class="brand__tag">A sua proteção contra chuva e sol</span>
+        </span>
+      </a>
+      <a class="btn btn--wa btn--sm js-wa-link" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+        <span>(18) 98135-9866</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <span class="pill">ORÇAMENTO RÁPIDO</span>
+      <h1>Calcule seu <span class="hl">toldo sob medida</span></h1>
+      <p class="hero__lead">Informe as medidas, escolha cor e modelo e veja o valor na hora. Depois é só chamar a gente no WhatsApp para fechar o pedido.</p>
+      <ul class="hero__badges">
+        <li>🏭 Fabricação própria</li>
+        <li>🔧 Instalação em Primavera e região</li>
+        <li>📐 Tudo sob medida</li>
+      </ul>
+      <div class="hero__preview" aria-live="polite">
+        <span class="hero__preview-dot" id="previewDot"></span>
+        <span id="previewText">Bege • sem visor</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main">
+
+    <!-- ===== 1. CALCULADORA ===== -->
+    <section class="card" id="calculadora">
+      <div class="card__head">
+        <span class="step">1</span>
+        <h2>Medidas e opções</h2>
+        <span class="tag">Cálculo instantâneo</span>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="largura">Largura <b>*</b></label>
+            <div class="input-unit">
+              <input type="text" id="largura" inputmode="decimal" placeholder="Ex.: 3,00" autocomplete="off" />
+              <span>m</span>
+            </div>
+            <small class="err" data-err="largura"></small>
+          </div>
+          <div class="field">
+            <label for="altura">Altura / projeção <b>*</b></label>
+            <div class="input-unit">
+              <input type="text" id="altura" inputmode="decimal" placeholder="Ex.: 2,50" autocomplete="off" />
+              <span>m</span>
+            </div>
+            <small class="err" data-err="altura"></small>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Tipo de compra <b>*</b></legend>
+          <div class="options" id="tipoOptions">
+            <label class="opt">
+              <input type="radio" name="tipo" value="completo" checked />
+              <span class="opt__box">
+                <strong>Toldo completo</strong>
+                <small>Lona + tubos + kit</small>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="tipo" value="sem-tubos" />
+              <span class="opt__box">
+                <strong>Sem tubos</strong>
+                <small>Lona + kit</small>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="tipo" value="lona" />
+              <span class="opt__box">
+                <strong>Somente lona</strong>
+                <small>Lona sob medida</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Cor da lona <b>*</b> <span class="muted" id="corNome">— Bege</span></legend>
+          <div class="swatches" id="swatches"><!-- gerado pelo JS --></div>
+        </fieldset>
+
+        <div class="grid-2">
+          <fieldset class="field">
+            <legend>Modelo <b>*</b></legend>
+            <div class="seg">
+              <label><input type="radio" name="visor" value="sem" checked /><span>Sem visor</span></label>
+              <label><input type="radio" name="visor" value="com" /><span>Com visor transparente</span></label>
+            </div>
+            <small class="hint">O preço é o mesmo nos dois modelos.</small>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Instalação</legend>
+            <div class="seg">
+              <label><input type="radio" name="instalacao" value="sim" checked /><span>Com instalação</span></label>
+              <label><input type="radio" name="instalacao" value="nao" /><span>Retiro na fábrica</span></label>
+            </div>
+            <small class="hint">Instalação em Primavera e cidades vizinhas.</small>
+          </fieldset>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block">Calcular orçamento</button>
+      </form>
+    </section>
+
+    <!-- ===== 2. RESULTADO ===== -->
+    <section class="card result" id="resultado" hidden>
+      <div class="card__head">
+        <span class="step">2</span>
+        <h2>Seu orçamento</h2>
+        <span class="tag tag--ok">Pronto</span>
+      </div>
+
+      <dl class="summary">
+        <div><dt>Código do orçamento</dt><dd id="rCodigo">—</dd></div>
+        <div><dt>Produto</dt><dd id="rProduto">—</dd></div>
+        <div><dt>Medidas</dt><dd id="rMedidas">—</dd></div>
+        <div><dt>Área</dt><dd id="rArea">—</dd></div>
+        <div><dt>Cor</dt><dd id="rCor">—</dd></div>
+        <div><dt>Visor</dt><dd id="rVisor">—</dd></div>
+        <div><dt>Instalação</dt><dd id="rInstalacao">—</dd></div>
+      </dl>
+
+      <div class="total">
+        <span class="total__label">Valor total estimado</span>
+        <strong class="total__value" id="rTotal">R$ 0</strong>
+        <span class="total__parc" id="rParcelas">ou 10x sem juros</span>
+        <span class="total__pix" id="rPix">ou R$ 0 no PIX (5% off)</span>
+      </div>
+
+      <div class="notice">
+        <span class="notice__ico">✓</span>
+        <p><strong>Valor estimado.</strong> Confirmamos as medidas no local (ou por foto) antes de iniciar a fabricação.</p>
+      </div>
+
+      <a class="btn btn--wa btn--block js-wa-quote" href="#" target="_blank" rel="noopener">Enviar orçamento pelo WhatsApp</a>
+      <a class="btn btn--insta btn--block" href="https://www.instagram.com/calhasrodrigues_/" target="_blank" rel="noopener">Ver trabalhos no Instagram</a>
+      <p class="small center muted">Protótipo: valores de demonstração.</p>
+    </section>
+
+    <!-- ===== 3. OUTROS SERVIÇOS ===== -->
+    <section class="card" id="servicos">
+      <div class="card__head">
+        <span class="step">3</span>
+        <h2>Também fabricamos</h2>
+      </div>
+      <p class="muted">Além dos toldos, fazemos sob medida para casa, comércio e indústria:</p>
+      <div class="services">
+        <article class="service">
+          <span class="service__ico">🌧️</span>
+          <h3>Calhas</h3>
+          <p>Fabricação e instalação de calhas, rufos e condutores.</p>
+          <a href="#" class="link js-wa-service" data-servico="Calhas" target="_blank" rel="noopener">Pedir orçamento →</a>
+        </article>
+        <article class="service">
+          <span class="service__ico">🧱</span>
+          <h3>Grades</h3>
+          <p>Grades de proteção para janelas, muros e fachadas.</p>
+          <a href="#" class="link js-wa-service" data-servico="Grades" target="_blank" rel="noopener">Pedir orçamento →</a>
+        </article>
+        <article class="service">
+          <span class="service__ico">🚪</span>
+          <h3>Portões</h3>
+          <p>Portões basculantes, de correr e sociais.</p>
+          <a href="#" class="link js-wa-service" data-servico="Portões" target="_blank" rel="noopener">Pedir orçamento →</a>
+        </article>
+        <article class="service">
+          <span class="service__ico">🏗️</span>
+          <h3>Estruturas metálicas</h3>
+          <p>Coberturas, mezaninos e estruturas sob projeto.</p>
+          <a href="#" class="link js-wa-service" data-servico="Estruturas metálicas" target="_blank" rel="noopener">Pedir orçamento →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 4. INFO ===== -->
+    <section class="card" id="info">
+      <div class="card__head">
+        <span class="step">4</span>
+        <h2>Antes de pedir, veja estas informações</h2>
+      </div>
+
+      <details class="acc" open>
+        <summary>O que acompanha cada opção?</summary>
+        <div class="acc__body">
+          <ul class="list">
+            <li><strong>Toldo completo:</strong> lona sob medida + tubos + kit de instalação.</li>
+            <li><strong>Sem tubos:</strong> lona sob medida + kit de instalação, sem os tubos.</li>
+            <li><strong>Somente lona:</strong> apenas a lona confeccionada sob medida.</li>
+          </ul>
+          <p class="small muted">O kit inclui catraca com manivela, suportes, fitas com mosquetões, chapas com argolas, parafusos, buchas e tampões.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Como medir corretamente</summary>
+        <div class="acc__body">
+          <p>A medida informada na calculadora é a <strong>largura da lona</strong>. A catraca e os suportes ocupam cerca de <strong>9 cm</strong> além dessa largura.</p>
+          <p>Exemplo: para uma lona de 3,00 m, você precisa de aproximadamente 3,09 m de espaço livre. Se o vão tiver exatamente 3,00 m, informe 2,91 m.</p>
+          <p class="small muted">Na dúvida, mande uma foto do local pelo WhatsApp que a gente ajuda a medir.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Atendimento e instalação</summary>
+        <div class="acc__body">
+          <p>Instalamos em Primavera-SP e cidades da região. Para outras localidades, consulte pelo WhatsApp.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__brand"><span class="brand__name--y">primavera</span><span class="brand__name--w">toldos</span></p>
+        <p class="small">Toldos • Calhas • Grades • Portões • Estruturas metálicas</p>
+      </div>
+      <div class="footer__info">
+        <p>📍 Rua do Comércio, Quadra 53-A, 2290 — Primavera, SP — CEP 19274-000</p>
+        <p>📱 <a class="js-wa-link" href="#" target="_blank" rel="noopener">(18) 98135-9866</a></p>
+        <p>📷 <a href="https://www.instagram.com/calhasrodrigues_/" target="_blank" rel="noopener">@calhasrodrigues_</a></p>
+      </div>
+    </div>
+    <p class="footer__copy small">© <span id="ano"></span> Primavera Toldos. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Botão flutuante -->
+  <a class="wa-float js-wa-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
